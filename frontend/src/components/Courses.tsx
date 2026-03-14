@@ -16,7 +16,7 @@ interface CourseFormState {
 }
 
 export default function Courses() {
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3001';
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080/api';
 
   const [courses, setCourses] = useState<CourseItem[]>([]);
   const [searchName, setSearchName] = useState('');

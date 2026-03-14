@@ -21,7 +21,7 @@ interface StudentFormState {
 }
 
 export default function Students() {
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3001';
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080/api';
 
   const [students, setStudents] = useState<StudentItem[]>([]);
   const [searchKeyword, setSearchKeyword] = useState('');

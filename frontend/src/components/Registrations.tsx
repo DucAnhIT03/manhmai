@@ -36,7 +36,7 @@ interface StudentCourseEnrollment {
 }
 
 export default function Registrations() {
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3001';
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080/api';
 
   const [courses, setCourses] = useState<CourseItem[]>([]);
   const [students, setStudents] = useState<StudentItem[]>([]);

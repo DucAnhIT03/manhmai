@@ -7,7 +7,7 @@ interface LoginProps {
 }
 
 export default function Login({ onLogin }: LoginProps) {
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3001';
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080/api';
 
   const [username, setUsername] = useState('admin');
   const [password, setPassword] = useState('admin123456');
@@ -21,7 +21,7 @@ export default function Login({ onLogin }: LoginProps) {
     setErrorMessage('');
 
     try {
-      const response = await fetch(`${apiBaseUrl}/admin/login`, {
+      const response = await fetch(`${apiBaseUrl}/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -29,6 +29,7 @@ export default function Login({ onLogin }: LoginProps) {
         body: JSON.stringify({
           username,
           password,
+          role: 'ADMIN',
         }),
       });
 
@@ -39,10 +40,15 @@ export default function Login({ onLogin }: LoginProps) {
         return;
       }
 
+      if (!payload.success || !payload.userId) {
+        setErrorMessage(payload.message ?? 'Dang nhap that bai');
+        return;
+      }
+
       onLogin({
-        id: String(payload.data.id),
-        name: payload.data.username,
-        role: 'admin',
+        id: String(payload.userId),
+        name: username,
+        role: payload.role?.toLowerCase() === 'student' ? 'student' : 'admin',
       });
     } catch {
       setErrorMessage('Khong the ket noi den backend API');
